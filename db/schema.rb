@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_000009) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_000010) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -81,6 +81,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_000009) do
     t.index ["workspace_id"], name: "index_memberships_on_workspace_id"
   end
 
+  create_table "subscriptions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "workspace_id", null: false
+    t.string "provider", default: "paddle", null: false
+    t.string "external_subscription_id", null: false
+    t.string "plan_tier", default: "free", null: false
+    t.string "status", default: "active", null: false
+    t.datetime "current_period_end"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["external_subscription_id"], name: "index_subscriptions_on_external_subscription_id", unique: true
+    t.index ["workspace_id", "status"], name: "index_subscriptions_on_workspace_id_and_status"
+    t.index ["workspace_id"], name: "index_subscriptions_on_workspace_id"
+  end
+
   create_table "users", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "email", null: false
     t.string "name", null: false
@@ -125,6 +139,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_000009) do
   add_foreign_key "endpoints", "workspaces"
   add_foreign_key "memberships", "users"
   add_foreign_key "memberships", "workspaces"
+  add_foreign_key "subscriptions", "workspaces"
   add_foreign_key "webhook_events", "endpoints"
   add_foreign_key "webhook_events", "workspaces"
 end

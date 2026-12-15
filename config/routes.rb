@@ -13,6 +13,7 @@ Rails.application.routes.draw do
       get "auth/me", to: "auth#me"
 
       resources :workspaces, only: [] do
+        get :billing, to: "billing#show"
         resources :api_keys, only: %i[index create destroy]
         resources :alert_channels, only: %i[index create destroy]
         resources :endpoints, only: %i[index show create update destroy]
@@ -27,6 +28,7 @@ Rails.application.routes.draw do
 
   namespace :v1 do
     post "ingest/:ingest_token", to: "ingest#create"
+    post "billing/webhook", to: "billing_webhooks#create"
   end
 
   # Defines the root path route ("/")
