@@ -14,8 +14,13 @@ Rails.application.routes.draw do
 
       resources :workspaces, only: [] do
         resources :api_keys, only: %i[index create destroy]
+        resources :endpoints, only: %i[index show create update destroy]
       end
     end
+  end
+
+  namespace :v1 do
+    post "ingest/:ingest_token", to: "ingest#create"
   end
 
   # Defines the root path route ("/")
