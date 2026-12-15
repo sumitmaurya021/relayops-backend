@@ -2331,3 +2331,498 @@ Completed 404 Not Found in 2ms (Views: 0.1ms | ActiveRecord: 0.6ms (1 query, 0 c
   [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
   [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
   [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
+  [1m[36mActiveRecord::InternalMetadata Load (5.7ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (3.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+[dotenv] Saved a snapshot of [32mENV[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mWorkspace Exists? (5.0ms)[0m  [1m[34mSELECT 1 AS one FROM "workspaces" WHERE LOWER("workspaces"."slug") = LOWER($1) LIMIT $2[0m  [["slug", "job-ws"], ["LIMIT", 1]]
+  [1m[36mWorkspace Create (1.3ms)[0m  [1m[32mINSERT INTO "workspaces" ("name", "slug", "plan_tier", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["name", "Job WS"], ["slug", "job-ws"], ["plan_tier", "free"], ["created_at", "2026-12-15 07:04:40.580843"], ["updated_at", "2026-12-15 07:04:40.580843"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEndpoint Exists? (7.2ms)[0m  [1m[34mSELECT 1 AS one FROM "endpoints" WHERE "endpoints"."ingest_token" = $1 LIMIT $2[0m  [["ingest_token", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEndpoint Create (13.0ms)[0m  [1m[32mINSERT INTO "endpoints" ("workspace_id", "name", "ingest_token", "target_url", "signing_secret", "source_type", "is_active", "max_retries", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["workspace_id", "0ee84bb0-6383-4867-91c4-da7e200177d8"], ["name", "EP"], ["ingest_token", "[FILTERED]"], ["target_url", "https://example.com/hook"], ["signing_secret", "[FILTERED]"], ["source_type", "custom"], ["is_active", true], ["max_retries", 2], ["created_at", "2026-12-15 07:04:40.619338"], ["updated_at", "2026-12-15 07:04:40.619338"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mWebhookEvent Create (3.3ms)[0m  [1m[32mINSERT INTO "webhook_events" ("workspace_id", "endpoint_id", "external_event_id", "event_type", "status", "headers", "payload", "attempts_count", "received_at", "delivered_at", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING "id"[0m  [["workspace_id", "0ee84bb0-6383-4867-91c4-da7e200177d8"], ["endpoint_id", "4a8a7f19-a4c1-46ad-bc6f-05847a8fbba0"], ["external_event_id", nil], ["event_type", nil], ["status", "queued"], ["headers", "{}"], ["payload", "{\"type\":\"order.created\"}"], ["attempts_count", 0], ["received_at", "2026-12-15 07:04:40.634460"], ["delivered_at", nil], ["created_at", "2026-12-15 07:04:40.649966"], ["updated_at", "2026-12-15 07:04:40.649966"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+[ActiveJob] [WebhookDeliveryJob] [3cee36ac-d66b-4616-ae6d-2b838d7510d7] Performing WebhookDeliveryJob (Job ID: 3cee36ac-d66b-4616-ae6d-2b838d7510d7) from Test(default) with arguments: "e5dd55d1-868d-4736-9ebb-1b89e57d77f1"
+[ActiveJob] [WebhookDeliveryJob] [3cee36ac-d66b-4616-ae6d-2b838d7510d7]   [1m[36mWebhookEvent Load (6.5ms)[0m  [1m[34mSELECT "webhook_events".* FROM "webhook_events" WHERE "webhook_events"."id" = $1 LIMIT $2[0m  [["id", "e5dd55d1-868d-4736-9ebb-1b89e57d77f1"], ["LIMIT", 1]]
+[ActiveJob] [WebhookDeliveryJob] [3cee36ac-d66b-4616-ae6d-2b838d7510d7]   [1m[36mEndpoint Load (0.8ms)[0m  [1m[34mSELECT "endpoints".* FROM "endpoints" WHERE "endpoints"."id" = $1[0m  [["id", "4a8a7f19-a4c1-46ad-bc6f-05847a8fbba0"]]
+[ActiveJob] [WebhookDeliveryJob] [3cee36ac-d66b-4616-ae6d-2b838d7510d7]   [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+[ActiveJob] [WebhookDeliveryJob] [3cee36ac-d66b-4616-ae6d-2b838d7510d7]   [1m[36mDeliveryAttempt Exists? (3.5ms)[0m  [1m[34mSELECT 1 AS one FROM "delivery_attempts" WHERE "delivery_attempts"."attempt_number" = $1 AND "delivery_attempts"."webhook_event_id" = $2 LIMIT $3[0m  [["attempt_number", 1], ["webhook_event_id", "e5dd55d1-868d-4736-9ebb-1b89e57d77f1"], ["LIMIT", 1]]
+[ActiveJob] [WebhookDeliveryJob] [3cee36ac-d66b-4616-ae6d-2b838d7510d7]   [1m[36mDeliveryAttempt Create (0.8ms)[0m  [1m[32mINSERT INTO "delivery_attempts" ("webhook_event_id", "attempt_number", "response_status", "response_body", "latency_ms", "error_message", "attempted_at", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING "id"[0m  [["webhook_event_id", "e5dd55d1-868d-4736-9ebb-1b89e57d77f1"], ["attempt_number", 1], ["response_status", 200], ["response_body", "ok"], ["latency_ms", 42], ["error_message", nil], ["attempted_at", "2026-12-15 07:04:40.703904"], ["created_at", "2026-12-15 07:04:40.727025"], ["updated_at", "2026-12-15 07:04:40.727025"]]
+[ActiveJob] [WebhookDeliveryJob] [3cee36ac-d66b-4616-ae6d-2b838d7510d7]   [1m[36mWebhookEvent Update (1.2ms)[0m  [1m[33mUPDATE "webhook_events" SET "status" = $1, "attempts_count" = $2, "delivered_at" = $3, "updated_at" = $4 WHERE "webhook_events"."id" = $5[0m  [["status", "delivered"], ["attempts_count", 1], ["delivered_at", "2026-12-15 07:04:40.729205"], ["updated_at", "2026-12-15 07:04:40.729889"], ["id", "e5dd55d1-868d-4736-9ebb-1b89e57d77f1"]]
+[ActiveJob] [WebhookDeliveryJob] [3cee36ac-d66b-4616-ae6d-2b838d7510d7]   [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+[ActiveJob] [WebhookDeliveryJob] [3cee36ac-d66b-4616-ae6d-2b838d7510d7] Performed WebhookDeliveryJob (Job ID: 3cee36ac-d66b-4616-ae6d-2b838d7510d7) from Test(default) in 77.28ms
+  [1m[36mWebhookEvent Load (0.4ms)[0m  [1m[34mSELECT "webhook_events".* FROM "webhook_events" WHERE "webhook_events"."id" = $1 LIMIT $2[0m  [["id", "e5dd55d1-868d-4736-9ebb-1b89e57d77f1"], ["LIMIT", 1]]
+  [1m[36mDeliveryAttempt Count (0.6ms)[0m  [1m[34mSELECT COUNT(*) FROM "delivery_attempts" WHERE "delivery_attempts"."webhook_event_id" = $1[0m  [["webhook_event_id", "e5dd55d1-868d-4736-9ebb-1b89e57d77f1"]]
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mWorkspace Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "workspaces" WHERE LOWER("workspaces"."slug") = LOWER($1) LIMIT $2[0m  [["slug", "job-ws"], ["LIMIT", 1]]
+  [1m[36mWorkspace Create (0.6ms)[0m  [1m[32mINSERT INTO "workspaces" ("name", "slug", "plan_tier", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["name", "Job WS"], ["slug", "job-ws"], ["plan_tier", "free"], ["created_at", "2026-12-15 07:04:40.808440"], ["updated_at", "2026-12-15 07:04:40.808440"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEndpoint Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "endpoints" WHERE "endpoints"."ingest_token" = $1 LIMIT $2[0m  [["ingest_token", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEndpoint Create (0.7ms)[0m  [1m[32mINSERT INTO "endpoints" ("workspace_id", "name", "ingest_token", "target_url", "signing_secret", "source_type", "is_active", "max_retries", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["workspace_id", "c262f9c7-58bb-4c38-a4b5-fd5659c8a7aa"], ["name", "EP"], ["ingest_token", "[FILTERED]"], ["target_url", "https://example.com/hook"], ["signing_secret", "[FILTERED]"], ["source_type", "custom"], ["is_active", true], ["max_retries", 2], ["created_at", "2026-12-15 07:04:40.813186"], ["updated_at", "2026-12-15 07:04:40.813186"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mWebhookEvent Create (1.2ms)[0m  [1m[32mINSERT INTO "webhook_events" ("workspace_id", "endpoint_id", "external_event_id", "event_type", "status", "headers", "payload", "attempts_count", "received_at", "delivered_at", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING "id"[0m  [["workspace_id", "c262f9c7-58bb-4c38-a4b5-fd5659c8a7aa"], ["endpoint_id", "14da56a2-9081-4ab2-8d0f-c19e7ae1a89f"], ["external_event_id", nil], ["event_type", nil], ["status", "queued"], ["headers", "{}"], ["payload", "{\"type\":\"order.created\"}"], ["attempts_count", 0], ["received_at", "2026-12-15 07:04:40.815506"], ["delivered_at", nil], ["created_at", "2026-12-15 07:04:40.816235"], ["updated_at", "2026-12-15 07:04:40.816235"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+[ActiveJob] [WebhookDeliveryJob] [c2ee3c27-2f5d-4047-8813-a96f0b26c47d] Performing WebhookDeliveryJob (Job ID: c2ee3c27-2f5d-4047-8813-a96f0b26c47d) from Test(default) with arguments: "a7f4c778-f411-4390-933e-4dc3da37aa34"
+[ActiveJob] [WebhookDeliveryJob] [c2ee3c27-2f5d-4047-8813-a96f0b26c47d]   [1m[36mWebhookEvent Load (0.5ms)[0m  [1m[34mSELECT "webhook_events".* FROM "webhook_events" WHERE "webhook_events"."id" = $1 LIMIT $2[0m  [["id", "a7f4c778-f411-4390-933e-4dc3da37aa34"], ["LIMIT", 1]]
+[ActiveJob] [WebhookDeliveryJob] [c2ee3c27-2f5d-4047-8813-a96f0b26c47d]   [1m[36mEndpoint Load (0.4ms)[0m  [1m[34mSELECT "endpoints".* FROM "endpoints" WHERE "endpoints"."id" = $1[0m  [["id", "14da56a2-9081-4ab2-8d0f-c19e7ae1a89f"]]
+[ActiveJob] [WebhookDeliveryJob] [c2ee3c27-2f5d-4047-8813-a96f0b26c47d]   [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+[ActiveJob] [WebhookDeliveryJob] [c2ee3c27-2f5d-4047-8813-a96f0b26c47d]   [1m[36mDeliveryAttempt Exists? (1.4ms)[0m  [1m[34mSELECT 1 AS one FROM "delivery_attempts" WHERE "delivery_attempts"."attempt_number" = $1 AND "delivery_attempts"."webhook_event_id" = $2 LIMIT $3[0m  [["attempt_number", 1], ["webhook_event_id", "a7f4c778-f411-4390-933e-4dc3da37aa34"], ["LIMIT", 1]]
+[ActiveJob] [WebhookDeliveryJob] [c2ee3c27-2f5d-4047-8813-a96f0b26c47d]   [1m[36mDeliveryAttempt Create (0.7ms)[0m  [1m[32mINSERT INTO "delivery_attempts" ("webhook_event_id", "attempt_number", "response_status", "response_body", "latency_ms", "error_message", "attempted_at", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING "id"[0m  [["webhook_event_id", "a7f4c778-f411-4390-933e-4dc3da37aa34"], ["attempt_number", 1], ["response_status", 500], ["response_body", "err"], ["latency_ms", 15], ["error_message", nil], ["attempted_at", "2026-12-15 07:04:40.822176"], ["created_at", "2026-12-15 07:04:40.825412"], ["updated_at", "2026-12-15 07:04:40.825412"]]
+[ActiveJob] [WebhookDeliveryJob] [c2ee3c27-2f5d-4047-8813-a96f0b26c47d]   [1m[36mWebhookEvent Update (0.7ms)[0m  [1m[33mUPDATE "webhook_events" SET "status" = $1, "attempts_count" = $2, "updated_at" = $3 WHERE "webhook_events"."id" = $4[0m  [["status", "failed"], ["attempts_count", 1], ["updated_at", "2026-12-15 07:04:40.827755"], ["id", "a7f4c778-f411-4390-933e-4dc3da37aa34"]]
+[ActiveJob] [WebhookDeliveryJob] [c2ee3c27-2f5d-4047-8813-a96f0b26c47d] Enqueued WebhookDeliveryJob (Job ID: 8e47305d-276f-43fb-9fa5-16c465869c09) to Test(default) at 2026-12-15 07:04:42 UTC with arguments: "a7f4c778-f411-4390-933e-4dc3da37aa34"
+[ActiveJob] [WebhookDeliveryJob] [c2ee3c27-2f5d-4047-8813-a96f0b26c47d]   [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+[ActiveJob] [WebhookDeliveryJob] [c2ee3c27-2f5d-4047-8813-a96f0b26c47d] Performed WebhookDeliveryJob (Job ID: c2ee3c27-2f5d-4047-8813-a96f0b26c47d) from Test(default) in 15.24ms
+  [1m[36mWebhookEvent Load (0.5ms)[0m  [1m[34mSELECT "webhook_events".* FROM "webhook_events" WHERE "webhook_events"."id" = $1 LIMIT $2[0m  [["id", "a7f4c778-f411-4390-933e-4dc3da37aa34"], ["LIMIT", 1]]
+[ActiveJob] [WebhookDeliveryJob] [5db1d5e7-17c7-4cdd-a77c-67c91b6c78b0] Performing WebhookDeliveryJob (Job ID: 5db1d5e7-17c7-4cdd-a77c-67c91b6c78b0) from Test(default) with arguments: "a7f4c778-f411-4390-933e-4dc3da37aa34"
+[ActiveJob] [WebhookDeliveryJob] [5db1d5e7-17c7-4cdd-a77c-67c91b6c78b0]   [1m[36mWebhookEvent Load (0.3ms)[0m  [1m[34mSELECT "webhook_events".* FROM "webhook_events" WHERE "webhook_events"."id" = $1 LIMIT $2[0m  [["id", "a7f4c778-f411-4390-933e-4dc3da37aa34"], ["LIMIT", 1]]
+[ActiveJob] [WebhookDeliveryJob] [5db1d5e7-17c7-4cdd-a77c-67c91b6c78b0]   [1m[36mEndpoint Load (0.3ms)[0m  [1m[34mSELECT "endpoints".* FROM "endpoints" WHERE "endpoints"."id" = $1[0m  [["id", "14da56a2-9081-4ab2-8d0f-c19e7ae1a89f"]]
+[ActiveJob] [WebhookDeliveryJob] [5db1d5e7-17c7-4cdd-a77c-67c91b6c78b0]   [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+[ActiveJob] [WebhookDeliveryJob] [5db1d5e7-17c7-4cdd-a77c-67c91b6c78b0]   [1m[36mDeliveryAttempt Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "delivery_attempts" WHERE "delivery_attempts"."attempt_number" = $1 AND "delivery_attempts"."webhook_event_id" = $2 LIMIT $3[0m  [["attempt_number", 2], ["webhook_event_id", "a7f4c778-f411-4390-933e-4dc3da37aa34"], ["LIMIT", 1]]
+[ActiveJob] [WebhookDeliveryJob] [5db1d5e7-17c7-4cdd-a77c-67c91b6c78b0]   [1m[36mDeliveryAttempt Create (0.5ms)[0m  [1m[32mINSERT INTO "delivery_attempts" ("webhook_event_id", "attempt_number", "response_status", "response_body", "latency_ms", "error_message", "attempted_at", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING "id"[0m  [["webhook_event_id", "a7f4c778-f411-4390-933e-4dc3da37aa34"], ["attempt_number", 2], ["response_status", 500], ["response_body", "err"], ["latency_ms", 15], ["error_message", nil], ["attempted_at", "2026-12-15 07:04:40.838109"], ["created_at", "2026-12-15 07:04:40.839980"], ["updated_at", "2026-12-15 07:04:40.839980"]]
+[ActiveJob] [WebhookDeliveryJob] [5db1d5e7-17c7-4cdd-a77c-67c91b6c78b0]   [1m[36mWebhookEvent Update (0.6ms)[0m  [1m[33mUPDATE "webhook_events" SET "status" = $1, "attempts_count" = $2, "updated_at" = $3 WHERE "webhook_events"."id" = $4[0m  [["status", "dlq"], ["attempts_count", 2], ["updated_at", "2026-12-15 07:04:40.841726"], ["id", "a7f4c778-f411-4390-933e-4dc3da37aa34"]]
+[ActiveJob] [WebhookDeliveryJob] [5db1d5e7-17c7-4cdd-a77c-67c91b6c78b0]   [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+[ActiveJob] [WebhookDeliveryJob] [5db1d5e7-17c7-4cdd-a77c-67c91b6c78b0] Performed WebhookDeliveryJob (Job ID: 5db1d5e7-17c7-4cdd-a77c-67c91b6c78b0) from Test(default) in 7.4ms
+  [1m[36mWebhookEvent Load (0.3ms)[0m  [1m[34mSELECT "webhook_events".* FROM "webhook_events" WHERE "webhook_events"."id" = $1 LIMIT $2[0m  [["id", "a7f4c778-f411-4390-933e-4dc3da37aa34"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mWorkspace Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "workspaces" WHERE LOWER("workspaces"."slug") = LOWER($1) LIMIT $2[0m  [["slug", "test-ws"], ["LIMIT", 1]]
+  [1m[36mWorkspace Create (0.4ms)[0m  [1m[32mINSERT INTO "workspaces" ("name", "slug", "plan_tier", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["name", "Test WS"], ["slug", "test-ws"], ["plan_tier", "free"], ["created_at", "2026-12-15 07:04:40.848989"], ["updated_at", "2026-12-15 07:04:40.848989"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEndpoint Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "endpoints" WHERE "endpoints"."ingest_token" = $1 LIMIT $2[0m  [["ingest_token", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEndpoint Create (0.5ms)[0m  [1m[32mINSERT INTO "endpoints" ("workspace_id", "name", "ingest_token", "target_url", "signing_secret", "source_type", "is_active", "max_retries", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["workspace_id", "fec80052-a338-46b5-83c2-d87f2f483f18"], ["name", "Stripe Prod"], ["ingest_token", "[FILTERED]"], ["target_url", "https://api.example.com/webhooks"], ["signing_secret", "[FILTERED]"], ["source_type", "custom"], ["is_active", true], ["max_retries", 5], ["created_at", "2026-12-15 07:04:40.852201"], ["updated_at", "2026-12-15 07:04:40.852201"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mWorkspace Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "workspaces" WHERE LOWER("workspaces"."slug") = LOWER($1) LIMIT $2[0m  [["slug", "test-ws"], ["LIMIT", 1]]
+  [1m[36mWorkspace Create (0.5ms)[0m  [1m[32mINSERT INTO "workspaces" ("name", "slug", "plan_tier", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["name", "Test WS"], ["slug", "test-ws"], ["plan_tier", "free"], ["created_at", "2026-12-15 07:04:40.861588"], ["updated_at", "2026-12-15 07:04:40.861588"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mEndpoint Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "endpoints" WHERE "endpoints"."ingest_token" = $1 LIMIT $2[0m  [["ingest_token", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mWorkspace Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "workspaces" WHERE LOWER("workspaces"."slug") = LOWER($1) LIMIT $2[0m  [["slug", "ws-1"], ["LIMIT", 1]]
+  [1m[36mWorkspace Create (0.4ms)[0m  [1m[32mINSERT INTO "workspaces" ("name", "slug", "plan_tier", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["name", "WS 1"], ["slug", "ws-1"], ["plan_tier", "free"], ["created_at", "2026-12-15 07:04:40.872593"], ["updated_at", "2026-12-15 07:04:40.872593"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEndpoint Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "endpoints" WHERE "endpoints"."ingest_token" = $1 LIMIT $2[0m  [["ingest_token", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEndpoint Create (0.5ms)[0m  [1m[32mINSERT INTO "endpoints" ("workspace_id", "name", "ingest_token", "target_url", "signing_secret", "source_type", "is_active", "max_retries", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["workspace_id", "cd888324-04f9-436d-b71a-5c76a5292535"], ["name", "EP 1"], ["ingest_token", "[FILTERED]"], ["target_url", "https://example.com/1"], ["signing_secret", "[FILTERED]"], ["source_type", "custom"], ["is_active", true], ["max_retries", 5], ["created_at", "2026-12-15 07:04:40.875571"], ["updated_at", "2026-12-15 07:04:40.875571"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mWebhookEvent Create (1.6ms)[0m  [1m[32mINSERT INTO "webhook_events" ("workspace_id", "endpoint_id", "external_event_id", "event_type", "status", "headers", "payload", "attempts_count", "received_at", "delivered_at", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING "id"[0m  [["workspace_id", "cd888324-04f9-436d-b71a-5c76a5292535"], ["endpoint_id", "794a5669-30cf-48c2-ad21-6e71c20ddde9"], ["external_event_id", nil], ["event_type", nil], ["status", "pending"], ["headers", "{}"], ["payload", "{}"], ["attempts_count", 0], ["received_at", "2026-12-15 07:04:40.877262"], ["delivered_at", nil], ["created_at", "2026-12-15 07:04:40.878040"], ["updated_at", "2026-12-15 07:04:40.878040"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mWorkspace Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "workspaces" WHERE LOWER("workspaces"."slug") = LOWER($1) LIMIT $2[0m  [["slug", "ws-2"], ["LIMIT", 1]]
+  [1m[36mWorkspace Create (0.7ms)[0m  [1m[32mINSERT INTO "workspaces" ("name", "slug", "plan_tier", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["name", "WS 2"], ["slug", "ws-2"], ["plan_tier", "free"], ["created_at", "2026-12-15 07:04:40.883681"], ["updated_at", "2026-12-15 07:04:40.883681"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEndpoint Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "endpoints" WHERE "endpoints"."ingest_token" = $1 LIMIT $2[0m  [["ingest_token", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEndpoint Create (0.5ms)[0m  [1m[32mINSERT INTO "endpoints" ("workspace_id", "name", "ingest_token", "target_url", "signing_secret", "source_type", "is_active", "max_retries", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["workspace_id", "01176dc6-de54-4a5e-a955-a47f7c6c6583"], ["name", "EP 2"], ["ingest_token", "[FILTERED]"], ["target_url", "https://example.com/2"], ["signing_secret", "[FILTERED]"], ["source_type", "custom"], ["is_active", true], ["max_retries", 5], ["created_at", "2026-12-15 07:04:40.888395"], ["updated_at", "2026-12-15 07:04:40.888395"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mWebhookEvent Create (0.7ms)[0m  [1m[32mINSERT INTO "webhook_events" ("workspace_id", "endpoint_id", "external_event_id", "event_type", "status", "headers", "payload", "attempts_count", "received_at", "delivered_at", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING "id"[0m  [["workspace_id", "01176dc6-de54-4a5e-a955-a47f7c6c6583"], ["endpoint_id", "8e30696c-417c-4862-a279-c9ebe405f679"], ["external_event_id", nil], ["event_type", nil], ["status", "pending"], ["headers", "{}"], ["payload", "{}"], ["attempts_count", 0], ["received_at", "2026-12-15 07:04:40.890181"], ["delivered_at", nil], ["created_at", "2026-12-15 07:04:40.890669"], ["updated_at", "2026-12-15 07:04:40.890669"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mWebhookEvent Load (0.8ms)[0m  [1m[34mSELECT "webhook_events".* FROM "webhook_events" WHERE "webhook_events"."workspace_id" = $1[0m  [["workspace_id", "cd888324-04f9-436d-b71a-5c76a5292535"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mWorkspace Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "workspaces" WHERE LOWER("workspaces"."slug") = LOWER($1) LIMIT $2[0m  [["slug", "ws-1"], ["LIMIT", 1]]
+  [1m[36mWorkspace Create (0.4ms)[0m  [1m[32mINSERT INTO "workspaces" ("name", "slug", "plan_tier", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["name", "WS 1"], ["slug", "ws-1"], ["plan_tier", "free"], ["created_at", "2026-12-15 07:04:40.898224"], ["updated_at", "2026-12-15 07:04:40.898224"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEndpoint Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "endpoints" WHERE "endpoints"."ingest_token" = $1 LIMIT $2[0m  [["ingest_token", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEndpoint Create (0.5ms)[0m  [1m[32mINSERT INTO "endpoints" ("workspace_id", "name", "ingest_token", "target_url", "signing_secret", "source_type", "is_active", "max_retries", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["workspace_id", "cb219969-eef8-46d1-8041-a1b5b734aaef"], ["name", "EP 1"], ["ingest_token", "[FILTERED]"], ["target_url", "https://example.com/1"], ["signing_secret", "[FILTERED]"], ["source_type", "custom"], ["is_active", true], ["max_retries", 5], ["created_at", "2026-12-15 07:04:40.901379"], ["updated_at", "2026-12-15 07:04:40.901379"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mWorkspace Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "workspaces" WHERE LOWER("workspaces"."slug") = LOWER($1) LIMIT $2[0m  [["slug", "ws-1"], ["LIMIT", 1]]
+  [1m[36mWorkspace Create (0.4ms)[0m  [1m[32mINSERT INTO "workspaces" ("name", "slug", "plan_tier", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["name", "WS 1"], ["slug", "ws-1"], ["plan_tier", "free"], ["created_at", "2026-12-15 07:04:40.906946"], ["updated_at", "2026-12-15 07:04:40.906946"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mWorkspace Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "workspaces" WHERE LOWER("workspaces"."slug") = LOWER($1) LIMIT $2[0m  [["slug", "ws-2"], ["LIMIT", 1]]
+  [1m[36mWorkspace Create (0.4ms)[0m  [1m[32mINSERT INTO "workspaces" ("name", "slug", "plan_tier", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["name", "WS 2"], ["slug", "ws-2"], ["plan_tier", "free"], ["created_at", "2026-12-15 07:04:40.910246"], ["updated_at", "2026-12-15 07:04:40.910246"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEndpoint Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "endpoints" WHERE "endpoints"."ingest_token" = $1 LIMIT $2[0m  [["ingest_token", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEndpoint Create (0.4ms)[0m  [1m[32mINSERT INTO "endpoints" ("workspace_id", "name", "ingest_token", "target_url", "signing_secret", "source_type", "is_active", "max_retries", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["workspace_id", "89128ccb-8905-432f-9eb0-b012c17f594a"], ["name", "EP 2"], ["ingest_token", "[FILTERED]"], ["target_url", "https://example.com/2"], ["signing_secret", "[FILTERED]"], ["source_type", "custom"], ["is_active", true], ["max_retries", 5], ["created_at", "2026-12-15 07:04:40.914118"], ["updated_at", "2026-12-15 07:04:40.914118"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mWorkspace Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "workspaces" WHERE LOWER("workspaces"."slug") = LOWER($1) LIMIT $2[0m  [["slug", "acme-corp"], ["LIMIT", 1]]
+  [1m[36mWorkspace Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "workspaces" WHERE LOWER("workspaces"."slug") = LOWER($1) LIMIT $2[0m  [["slug", "acme-corp"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mWorkspace Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "workspaces" WHERE LOWER("workspaces"."slug") = LOWER($1) LIMIT $2[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mWorkspace Create (0.5ms)[0m  [1m[32mINSERT INTO "workspaces" ("name", "slug", "plan_tier", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["name", "Acme"], ["slug", "acme"], ["plan_tier", "free"], ["created_at", "2026-12-15 07:04:40.932430"], ["updated_at", "2026-12-15 07:04:40.932430"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mWorkspace Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "workspaces" WHERE LOWER("workspaces"."slug") = LOWER($1) LIMIT $2[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mWorkspace Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "workspaces" WHERE LOWER("workspaces"."slug") = LOWER($1) LIMIT $2[0m  [["slug", "ws-keys"], ["LIMIT", 1]]
+  [1m[36mWorkspace Create (0.7ms)[0m  [1m[32mINSERT INTO "workspaces" ("name", "slug", "plan_tier", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["name", "WS"], ["slug", "ws-keys"], ["plan_tier", "free"], ["created_at", "2026-12-15 07:04:40.945070"], ["updated_at", "2026-12-15 07:04:40.945070"]]
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (3.9ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE LOWER("users"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (13.6ms)[0m  [1m[32mINSERT INTO "users" ("email", "name", "password_digest", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["email", "[FILTERED]"], ["name", "Owner"], ["password_digest", "[FILTERED]"], ["created_at", "2026-12-15 07:04:40.978591"], ["updated_at", "2026-12-15 07:04:40.978591"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mMembership Exists? (10.0ms)[0m  [1m[34mSELECT 1 AS one FROM "memberships" WHERE "memberships"."user_id" = $1 AND "memberships"."workspace_id" = $2 LIMIT $3[0m  [["user_id", "40983e48-b2fd-47c1-8bdb-500f919378c3"], ["workspace_id", "77b39bfc-a992-4c79-a228-a975ffe465d9"], ["LIMIT", 1]]
+  [1m[36mMembership Create (1.5ms)[0m  [1m[32mINSERT INTO "memberships" ("workspace_id", "user_id", "role", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["workspace_id", "77b39bfc-a992-4c79-a228-a975ffe465d9"], ["user_id", "40983e48-b2fd-47c1-8bdb-500f919378c3"], ["role", "owner"], ["created_at", "2026-12-15 07:04:41.016811"], ["updated_at", "2026-12-15 07:04:41.016811"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE LOWER("users"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (27.4ms)[0m  [1m[32mINSERT INTO "users" ("email", "name", "password_digest", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["email", "[FILTERED]"], ["name", "Dev"], ["password_digest", "[FILTERED]"], ["created_at", "2026-12-15 07:04:41.052802"], ["updated_at", "2026-12-15 07:04:41.052802"]]
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mMembership Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "memberships" WHERE "memberships"."user_id" = $1 AND "memberships"."workspace_id" = $2 LIMIT $3[0m  [["user_id", "59d12a2f-ee79-42c1-ac4f-45afc5d370da"], ["workspace_id", "77b39bfc-a992-4c79-a228-a975ffe465d9"], ["LIMIT", 1]]
+  [1m[36mMembership Create (0.7ms)[0m  [1m[32mINSERT INTO "memberships" ("workspace_id", "user_id", "role", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["workspace_id", "77b39bfc-a992-4c79-a228-a975ffe465d9"], ["user_id", "59d12a2f-ee79-42c1-ac4f-45afc5d370da"], ["role", "developer"], ["created_at", "2026-12-15 07:04:41.090485"], ["updated_at", "2026-12-15 07:04:41.090485"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/workspaces/77b39bfc-a992-4c79-a228-a975ffe465d9/api_keys" for 127.0.0.1 at 2026-12-15 12:34:41 +0530
+Processing by Api::V1::ApiKeysController#create as HTML
+  Parameters: {"name" => "Prod Key", "workspace_id" => "77b39bfc-a992-4c79-a228-a975ffe465d9"}
+  [1m[36mUser Load (0.9ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", "40983e48-b2fd-47c1-8bdb-500f919378c3"], ["LIMIT", 1]]
+  [1m[36mWorkspace Load (0.8ms)[0m  [1m[34mSELECT "workspaces".* FROM "workspaces" WHERE "workspaces"."id" = $1 LIMIT $2[0m  [["id", "77b39bfc-a992-4c79-a228-a975ffe465d9"], ["LIMIT", 1]]
+  [1m[36mMembership Load (0.8ms)[0m  [1m[34mSELECT "memberships".* FROM "memberships" WHERE "memberships"."workspace_id" = $1 AND "memberships"."user_id" = $2 LIMIT $3[0m  [["workspace_id", "77b39bfc-a992-4c79-a228-a975ffe465d9"], ["user_id", "40983e48-b2fd-47c1-8bdb-500f919378c3"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mApiKey Exists? (6.6ms)[0m  [1m[34mSELECT 1 AS one FROM "api_keys" WHERE "api_keys"."key_digest" = $1 LIMIT $2[0m  [["key_digest", "e1596be0efceae8937646cc0b3654723999adb00374fd326e27125aedaaf90c5"], ["LIMIT", 1]]
+  [1m[36mApiKey Create (9.5ms)[0m  [1m[32mINSERT INTO "api_keys" ("workspace_id", "name", "key_prefix", "key_digest", "last_used_at", "revoked_at", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["workspace_id", "77b39bfc-a992-4c79-a228-a975ffe465d9"], ["name", "Prod Key"], ["key_prefix", "rk_live_93b7"], ["key_digest", "e1596be0efceae8937646cc0b3654723999adb00374fd326e27125aedaaf90c5"], ["last_used_at", nil], ["revoked_at", nil], ["created_at", "2026-12-15 07:04:41.443125"], ["updated_at", "2026-12-15 07:04:41.443125"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 201 Created in 151ms (Views: 0.4ms | ActiveRecord: 27.7ms (5 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mApiKey Load (0.8ms)[0m  [1m[34mSELECT "api_keys".* FROM "api_keys" WHERE "api_keys"."revoked_at" IS NULL AND "api_keys"."key_digest" = $1 LIMIT $2[0m  [["key_digest", "e1596be0efceae8937646cc0b3654723999adb00374fd326e27125aedaaf90c5"], ["LIMIT", 1]]
+Started GET "/api/v1/workspaces/77b39bfc-a992-4c79-a228-a975ffe465d9/api_keys" for 127.0.0.1 at 2026-12-15 12:34:41 +0530
+Processing by Api::V1::ApiKeysController#index as HTML
+  Parameters: {"workspace_id" => "77b39bfc-a992-4c79-a228-a975ffe465d9"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", "40983e48-b2fd-47c1-8bdb-500f919378c3"], ["LIMIT", 1]]
+  [1m[36mWorkspace Load (0.4ms)[0m  [1m[34mSELECT "workspaces".* FROM "workspaces" WHERE "workspaces"."id" = $1 LIMIT $2[0m  [["id", "77b39bfc-a992-4c79-a228-a975ffe465d9"], ["LIMIT", 1]]
+  [1m[36mMembership Load (0.5ms)[0m  [1m[34mSELECT "memberships".* FROM "memberships" WHERE "memberships"."workspace_id" = $1 AND "memberships"."user_id" = $2 LIMIT $3[0m  [["workspace_id", "77b39bfc-a992-4c79-a228-a975ffe465d9"], ["user_id", "40983e48-b2fd-47c1-8bdb-500f919378c3"], ["LIMIT", 1]]
+  [1m[36mApiKey Load (1.1ms)[0m  [1m[34mSELECT "api_keys".* FROM "api_keys" WHERE "api_keys"."workspace_id" = $1 ORDER BY "api_keys"."created_at" DESC[0m  [["workspace_id", "77b39bfc-a992-4c79-a228-a975ffe465d9"]]
+Completed 200 OK in 9ms (Views: 0.2ms | ActiveRecord: 2.4ms (4 queries, 0 cached) | GC: 0.0ms)
+Started DELETE "/api/v1/workspaces/77b39bfc-a992-4c79-a228-a975ffe465d9/api_keys/8f565ef0-cbad-4af0-aca2-9f9463f81468" for 127.0.0.1 at 2026-12-15 12:34:41 +0530
+Processing by Api::V1::ApiKeysController#destroy as HTML
+  Parameters: {"workspace_id" => "77b39bfc-a992-4c79-a228-a975ffe465d9", "id" => "8f565ef0-cbad-4af0-aca2-9f9463f81468"}
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", "40983e48-b2fd-47c1-8bdb-500f919378c3"], ["LIMIT", 1]]
+  [1m[36mWorkspace Load (0.4ms)[0m  [1m[34mSELECT "workspaces".* FROM "workspaces" WHERE "workspaces"."id" = $1 LIMIT $2[0m  [["id", "77b39bfc-a992-4c79-a228-a975ffe465d9"], ["LIMIT", 1]]
+  [1m[36mMembership Load (0.5ms)[0m  [1m[34mSELECT "memberships".* FROM "memberships" WHERE "memberships"."workspace_id" = $1 AND "memberships"."user_id" = $2 LIMIT $3[0m  [["workspace_id", "77b39bfc-a992-4c79-a228-a975ffe465d9"], ["user_id", "40983e48-b2fd-47c1-8bdb-500f919378c3"], ["LIMIT", 1]]
+  [1m[36mApiKey Load (1.1ms)[0m  [1m[34mSELECT "api_keys".* FROM "api_keys" WHERE "api_keys"."workspace_id" = $1 AND "api_keys"."id" = $2 LIMIT $3[0m  [["workspace_id", "77b39bfc-a992-4c79-a228-a975ffe465d9"], ["id", "8f565ef0-cbad-4af0-aca2-9f9463f81468"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mApiKey Update (1.0ms)[0m  [1m[33mUPDATE "api_keys" SET "revoked_at" = $1, "updated_at" = $2 WHERE "api_keys"."id" = $3[0m  [["revoked_at", "2026-12-15 07:04:41.582745"], ["updated_at", "2026-12-15 07:04:41.597397"], ["id", "8f565ef0-cbad-4af0-aca2-9f9463f81468"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 200 OK in 34ms (Views: 0.2ms | ActiveRecord: 17.3ms (5 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mApiKey Load (0.8ms)[0m  [1m[34mSELECT "api_keys".* FROM "api_keys" WHERE "api_keys"."revoked_at" IS NULL AND "api_keys"."key_digest" = $1 LIMIT $2[0m  [["key_digest", "e1596be0efceae8937646cc0b3654723999adb00374fd326e27125aedaaf90c5"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mWorkspace Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "workspaces" WHERE LOWER("workspaces"."slug") = LOWER($1) LIMIT $2[0m  [["slug", "ws-keys"], ["LIMIT", 1]]
+  [1m[36mWorkspace Create (0.6ms)[0m  [1m[32mINSERT INTO "workspaces" ("name", "slug", "plan_tier", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["name", "WS"], ["slug", "ws-keys"], ["plan_tier", "free"], ["created_at", "2026-12-15 07:04:41.609534"], ["updated_at", "2026-12-15 07:04:41.609534"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE LOWER("users"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.8ms)[0m  [1m[32mINSERT INTO "users" ("email", "name", "password_digest", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["email", "[FILTERED]"], ["name", "Owner"], ["password_digest", "[FILTERED]"], ["created_at", "2026-12-15 07:04:41.616824"], ["updated_at", "2026-12-15 07:04:41.616824"]]
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (13.7ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mMembership Exists? (14.7ms)[0m  [1m[34mSELECT 1 AS one FROM "memberships" WHERE "memberships"."user_id" = $1 AND "memberships"."workspace_id" = $2 LIMIT $3[0m  [["user_id", "158401a2-50f2-4612-866a-16787e4f2dc4"], ["workspace_id", "d603c789-3689-4edc-a187-7a5f104f1865"], ["LIMIT", 1]]
+  [1m[36mMembership Create (6.0ms)[0m  [1m[32mINSERT INTO "memberships" ("workspace_id", "user_id", "role", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["workspace_id", "d603c789-3689-4edc-a187-7a5f104f1865"], ["user_id", "158401a2-50f2-4612-866a-16787e4f2dc4"], ["role", "owner"], ["created_at", "2026-12-15 07:04:41.637016"], ["updated_at", "2026-12-15 07:04:41.637016"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (2.3ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE LOWER("users"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (24.5ms)[0m  [1m[32mINSERT INTO "users" ("email", "name", "password_digest", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["email", "[FILTERED]"], ["name", "Dev"], ["password_digest", "[FILTERED]"], ["created_at", "2026-12-15 07:04:41.650538"], ["updated_at", "2026-12-15 07:04:41.650538"]]
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mMembership Exists? (1.3ms)[0m  [1m[34mSELECT 1 AS one FROM "memberships" WHERE "memberships"."user_id" = $1 AND "memberships"."workspace_id" = $2 LIMIT $3[0m  [["user_id", "e2a68677-8317-47cd-8203-c345134ab42a"], ["workspace_id", "d603c789-3689-4edc-a187-7a5f104f1865"], ["LIMIT", 1]]
+  [1m[36mMembership Create (7.6ms)[0m  [1m[32mINSERT INTO "memberships" ("workspace_id", "user_id", "role", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["workspace_id", "d603c789-3689-4edc-a187-7a5f104f1865"], ["user_id", "e2a68677-8317-47cd-8203-c345134ab42a"], ["role", "developer"], ["created_at", "2026-12-15 07:04:41.688114"], ["updated_at", "2026-12-15 07:04:41.688114"]]
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/workspaces/d603c789-3689-4edc-a187-7a5f104f1865/api_keys" for 127.0.0.1 at 2026-12-15 12:34:41 +0530
+Processing by Api::V1::ApiKeysController#create as HTML
+  Parameters: {"name" => "Dev Key", "workspace_id" => "d603c789-3689-4edc-a187-7a5f104f1865"}
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", "e2a68677-8317-47cd-8203-c345134ab42a"], ["LIMIT", 1]]
+  [1m[36mWorkspace Load (3.3ms)[0m  [1m[34mSELECT "workspaces".* FROM "workspaces" WHERE "workspaces"."id" = $1 LIMIT $2[0m  [["id", "d603c789-3689-4edc-a187-7a5f104f1865"], ["LIMIT", 1]]
+  [1m[36mMembership Load (5.2ms)[0m  [1m[34mSELECT "memberships".* FROM "memberships" WHERE "memberships"."workspace_id" = $1 AND "memberships"."user_id" = $2 LIMIT $3[0m  [["workspace_id", "d603c789-3689-4edc-a187-7a5f104f1865"], ["user_id", "e2a68677-8317-47cd-8203-c345134ab42a"], ["LIMIT", 1]]
+Filter chain halted as #<Proc:0x000002a6e4a17c68 C:/Users/Zeus/Desktop/My New App/backend/app/controllers/api/v1/api_keys_controller.rb:9 (lambda)> rendered or redirected
+Completed 403 Forbidden in 17ms (Views: 0.2ms | ActiveRecord: 9.1ms (3 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE LOWER("users"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.7ms)[0m  [1m[32mINSERT INTO "users" ("email", "name", "password_digest", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["email", "[FILTERED]"], ["name", "Outsider"], ["password_digest", "[FILTERED]"], ["created_at", "2026-12-15 07:04:41.744434"], ["updated_at", "2026-12-15 07:04:41.744434"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/workspaces/d603c789-3689-4edc-a187-7a5f104f1865/api_keys" for 127.0.0.1 at 2026-12-15 12:34:41 +0530
+Processing by Api::V1::ApiKeysController#index as HTML
+  Parameters: {"workspace_id" => "d603c789-3689-4edc-a187-7a5f104f1865"}
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", "990511ae-ecda-4ac6-8743-31967dcc3a91"], ["LIMIT", 1]]
+  [1m[36mWorkspace Load (0.6ms)[0m  [1m[34mSELECT "workspaces".* FROM "workspaces" WHERE "workspaces"."id" = $1 LIMIT $2[0m  [["id", "d603c789-3689-4edc-a187-7a5f104f1865"], ["LIMIT", 1]]
+  [1m[36mMembership Load (0.5ms)[0m  [1m[34mSELECT "memberships".* FROM "memberships" WHERE "memberships"."workspace_id" = $1 AND "memberships"."user_id" = $2 LIMIT $3[0m  [["workspace_id", "d603c789-3689-4edc-a187-7a5f104f1865"], ["user_id", "990511ae-ecda-4ac6-8743-31967dcc3a91"], ["LIMIT", 1]]
+Filter chain halted as #<Proc:0x000002a6e4a17c68 C:/Users/Zeus/Desktop/My New App/backend/app/controllers/api/v1/api_keys_controller.rb:9 (lambda)> rendered or redirected
+Completed 403 Forbidden in 28ms (Views: 0.1ms | ActiveRecord: 1.7ms (3 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN[0m
+Started POST "/api/v1/auth/register" for 127.0.0.1 at 2026-12-15 12:34:41 +0530
+Processing by Api::V1::AuthController#register as HTML
+  Parameters: {"name" => "Sumit", "email" => "[FILTERED]", "password" => "[FILTERED]", "workspace_name" => "Acme Ops"}
+[31mUnpermitted parameter: :workspace_name. Context: { controller: Api::V1::AuthController, action: register, request: #<ActionDispatch::Request:0x000002a6e97ad180>, params: {"name" => "Sumit", "email" => "[FILTERED]", "password" => "[FILTERED]", "workspace_name" => "Acme Ops", "controller" => "api/v1/auth", "action" => "register"} }[0m
+  [1m[36mTRANSACTION (5.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (20.3ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE LOWER("users"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.6ms)[0m  [1m[32mINSERT INTO "users" ("email", "name", "password_digest", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["email", "[FILTERED]"], ["name", "Sumit"], ["password_digest", "[FILTERED]"], ["created_at", "2026-12-15 07:04:41.914583"], ["updated_at", "2026-12-15 07:04:41.914583"]]
+  [1m[36mWorkspace Exists? (8.5ms)[0m  [1m[34mSELECT 1 AS one FROM "workspaces" WHERE LOWER("workspaces"."slug") = LOWER($1) LIMIT $2[0m  [["slug", "acme-ops-50ff1d"], ["LIMIT", 1]]
+  [1m[36mWorkspace Create (0.8ms)[0m  [1m[32mINSERT INTO "workspaces" ("name", "slug", "plan_tier", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["name", "Acme Ops"], ["slug", "acme-ops-50ff1d"], ["plan_tier", "free"], ["created_at", "2026-12-15 07:04:41.929203"], ["updated_at", "2026-12-15 07:04:41.929203"]]
+  [1m[36mMembership Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "memberships" WHERE "memberships"."user_id" = $1 AND "memberships"."workspace_id" = $2 LIMIT $3[0m  [["user_id", "3dfd2b8b-ead0-4b12-91d8-265648c8ede1"], ["workspace_id", "9ed882e5-2884-4264-b828-4da98a7003dc"], ["LIMIT", 1]]
+  [1m[36mMembership Create (1.0ms)[0m  [1m[32mINSERT INTO "memberships" ("workspace_id", "user_id", "role", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["workspace_id", "9ed882e5-2884-4264-b828-4da98a7003dc"], ["user_id", "3dfd2b8b-ead0-4b12-91d8-265648c8ede1"], ["role", "owner"], ["created_at", "2026-12-15 07:04:41.942603"], ["updated_at", "2026-12-15 07:04:41.942603"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 201 Created in 123ms (Views: 0.2ms | ActiveRecord: 35.4ms (6 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (11.0ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+Started POST "/api/v1/auth/register" for 127.0.0.1 at 2026-12-15 12:34:41 +0530
+Processing by Api::V1::AuthController#register as HTML
+  Parameters: {"name" => "Sumit", "email" => "[FILTERED]", "password" => "[FILTERED]", "workspace_name" => "Acme Ops"}
+[31mUnpermitted parameter: :workspace_name. Context: { controller: Api::V1::AuthController, action: register, request: #<ActionDispatch::Request:0x000002a6e96cb870>, params: {"name" => "Sumit", "email" => "[FILTERED]", "password" => "[FILTERED]", "workspace_name" => "Acme Ops", "controller" => "api/v1/auth", "action" => "register"} }[0m
+  [1m[36mTRANSACTION (10.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (11.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE LOWER("users"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (3.6ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 95ms (Views: 0.1ms | ActiveRecord: 25.5ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (4.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (5.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE LOWER("users"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (1.0ms)[0m  [1m[32mINSERT INTO "users" ("email", "name", "password_digest", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["email", "[FILTERED]"], ["name", "Sumit"], ["password_digest", "[FILTERED]"], ["created_at", "2026-12-15 07:04:42.074459"], ["updated_at", "2026-12-15 07:04:42.074459"]]
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/auth/login" for 127.0.0.1 at 2026-12-15 12:34:42 +0530
+Processing by Api::V1::AuthController#login as HTML
+  Parameters: {"email" => "[FILTERED]", "password" => "[FILTERED]"}
+  [1m[36mUser Load (0.8ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+Completed 200 OK in 7ms (Views: 0.2ms | ActiveRecord: 0.8ms (1 query, 0 cached) | GC: 0.0ms)
+Started GET "/api/v1/auth/me" for 127.0.0.1 at 2026-12-15 12:34:42 +0530
+Processing by Api::V1::AuthController#me as HTML
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", "8e18d5df-390c-4017-bd60-247f305ed694"], ["LIMIT", 1]]
+  [1m[36mMembership Load (0.7ms)[0m  [1m[34mSELECT "memberships".* FROM "memberships" WHERE "memberships"."user_id" = $1[0m  [["user_id", "8e18d5df-390c-4017-bd60-247f305ed694"]]
+Completed 200 OK in 6ms (Views: 1.3ms | ActiveRecord: 1.1ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (1.6ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE LOWER("users"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("email", "name", "password_digest", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["email", "[FILTERED]"], ["name", "Sumit"], ["password_digest", "[FILTERED]"], ["created_at", "2026-12-15 07:04:42.113885"], ["updated_at", "2026-12-15 07:04:42.113885"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/auth/login" for 127.0.0.1 at 2026-12-15 12:34:42 +0530
+Processing by Api::V1::AuthController#login as HTML
+  Parameters: {"email" => "[FILTERED]", "password" => "[FILTERED]"}
+  [1m[36mUser Load (2.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+Completed 401 Unauthorized in 5ms (Views: 0.2ms | ActiveRecord: 2.1ms (1 query, 0 cached) | GC: 0.0ms)
+Started GET "/api/v1/auth/me" for 127.0.0.1 at 2026-12-15 12:34:42 +0530
+Processing by Api::V1::AuthController#me as HTML
+Filter chain halted as :authenticate_user! rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (2.4ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mWorkspace Exists? (3.5ms)[0m  [1m[34mSELECT 1 AS one FROM "workspaces" WHERE LOWER("workspaces"."slug") = LOWER($1) LIMIT $2[0m  [["slug", "ep-ws"], ["LIMIT", 1]]
+  [1m[36mWorkspace Create (0.6ms)[0m  [1m[32mINSERT INTO "workspaces" ("name", "slug", "plan_tier", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["name", "EP WS"], ["slug", "ep-ws"], ["plan_tier", "free"], ["created_at", "2026-12-15 07:04:42.136965"], ["updated_at", "2026-12-15 07:04:42.136965"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE LOWER("users"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.6ms)[0m  [1m[32mINSERT INTO "users" ("email", "name", "password_digest", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["email", "[FILTERED]"], ["name", "Owner"], ["password_digest", "[FILTERED]"], ["created_at", "2026-12-15 07:04:42.143464"], ["updated_at", "2026-12-15 07:04:42.143464"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mMembership Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "memberships" WHERE "memberships"."user_id" = $1 AND "memberships"."workspace_id" = $2 LIMIT $3[0m  [["user_id", "d4d8f00e-151f-457e-b5f4-f2c9b7062891"], ["workspace_id", "ab782532-3430-4c2d-b039-c9f4efc60f37"], ["LIMIT", 1]]
+  [1m[36mMembership Create (0.9ms)[0m  [1m[32mINSERT INTO "memberships" ("workspace_id", "user_id", "role", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["workspace_id", "ab782532-3430-4c2d-b039-c9f4efc60f37"], ["user_id", "d4d8f00e-151f-457e-b5f4-f2c9b7062891"], ["role", "owner"], ["created_at", "2026-12-15 07:04:42.147920"], ["updated_at", "2026-12-15 07:04:42.147920"]]
+  [1m[36mTRANSACTION (1.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE LOWER("users"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.6ms)[0m  [1m[32mINSERT INTO "users" ("email", "name", "password_digest", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["email", "[FILTERED]"], ["name", "Viewer"], ["password_digest", "[FILTERED]"], ["created_at", "2026-12-15 07:04:42.161985"], ["updated_at", "2026-12-15 07:04:42.161985"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mMembership Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "memberships" WHERE "memberships"."user_id" = $1 AND "memberships"."workspace_id" = $2 LIMIT $3[0m  [["user_id", "123d23ef-f469-4080-a975-c4559c588a2f"], ["workspace_id", "ab782532-3430-4c2d-b039-c9f4efc60f37"], ["LIMIT", 1]]
+  [1m[36mMembership Create (0.8ms)[0m  [1m[32mINSERT INTO "memberships" ("workspace_id", "user_id", "role", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["workspace_id", "ab782532-3430-4c2d-b039-c9f4efc60f37"], ["user_id", "123d23ef-f469-4080-a975-c4559c588a2f"], ["role", "viewer"], ["created_at", "2026-12-15 07:04:42.166700"], ["updated_at", "2026-12-15 07:04:42.166700"]]
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/workspaces/ab782532-3430-4c2d-b039-c9f4efc60f37/endpoints" for 127.0.0.1 at 2026-12-15 12:34:42 +0530
+Processing by Api::V1::EndpointsController#create as HTML
+  Parameters: {"name" => "Stripe", "target_url" => "https://example.com/hook", "source_type" => "stripe", "workspace_id" => "ab782532-3430-4c2d-b039-c9f4efc60f37"}
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", "d4d8f00e-151f-457e-b5f4-f2c9b7062891"], ["LIMIT", 1]]
+  [1m[36mWorkspace Load (0.6ms)[0m  [1m[34mSELECT "workspaces".* FROM "workspaces" WHERE "workspaces"."id" = $1 LIMIT $2[0m  [["id", "ab782532-3430-4c2d-b039-c9f4efc60f37"], ["LIMIT", 1]]
+  [1m[36mMembership Load (0.5ms)[0m  [1m[34mSELECT "memberships".* FROM "memberships" WHERE "memberships"."workspace_id" = $1 AND "memberships"."user_id" = $2 LIMIT $3[0m  [["workspace_id", "ab782532-3430-4c2d-b039-c9f4efc60f37"], ["user_id", "d4d8f00e-151f-457e-b5f4-f2c9b7062891"], ["LIMIT", 1]]
+[31mUnpermitted parameter: :workspace_id. Context: { controller: Api::V1::EndpointsController, action: create, request: #<ActionDispatch::Request:0x000002a6e8e7dc18>, params: {"name" => "Stripe", "target_url" => "https://example.com/hook", "source_type" => "stripe", "controller" => "api/v1/endpoints", "action" => "create", "workspace_id" => "ab782532-3430-4c2d-b039-c9f4efc60f37"} }[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEndpoint Exists? (1.3ms)[0m  [1m[34mSELECT 1 AS one FROM "endpoints" WHERE "endpoints"."ingest_token" = $1 LIMIT $2[0m  [["ingest_token", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEndpoint Create (2.5ms)[0m  [1m[32mINSERT INTO "endpoints" ("workspace_id", "name", "ingest_token", "target_url", "signing_secret", "source_type", "is_active", "max_retries", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["workspace_id", "ab782532-3430-4c2d-b039-c9f4efc60f37"], ["name", "Stripe"], ["ingest_token", "[FILTERED]"], ["target_url", "https://example.com/hook"], ["signing_secret", "[FILTERED]"], ["source_type", "stripe"], ["is_active", true], ["max_retries", 5], ["created_at", "2026-12-15 07:04:42.199735"], ["updated_at", "2026-12-15 07:04:42.199735"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 201 Created in 25ms (Views: 0.2ms | ActiveRecord: 6.3ms (5 queries, 0 cached) | GC: 0.0ms)
+Started GET "/api/v1/workspaces/ab782532-3430-4c2d-b039-c9f4efc60f37/endpoints" for 127.0.0.1 at 2026-12-15 12:34:42 +0530
+Processing by Api::V1::EndpointsController#index as HTML
+  Parameters: {"workspace_id" => "ab782532-3430-4c2d-b039-c9f4efc60f37"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", "d4d8f00e-151f-457e-b5f4-f2c9b7062891"], ["LIMIT", 1]]
+  [1m[36mWorkspace Load (0.3ms)[0m  [1m[34mSELECT "workspaces".* FROM "workspaces" WHERE "workspaces"."id" = $1 LIMIT $2[0m  [["id", "ab782532-3430-4c2d-b039-c9f4efc60f37"], ["LIMIT", 1]]
+  [1m[36mMembership Load (0.4ms)[0m  [1m[34mSELECT "memberships".* FROM "memberships" WHERE "memberships"."workspace_id" = $1 AND "memberships"."user_id" = $2 LIMIT $3[0m  [["workspace_id", "ab782532-3430-4c2d-b039-c9f4efc60f37"], ["user_id", "d4d8f00e-151f-457e-b5f4-f2c9b7062891"], ["LIMIT", 1]]
+  [1m[36mEndpoint Load (0.8ms)[0m  [1m[34mSELECT "endpoints".* FROM "endpoints" WHERE "endpoints"."workspace_id" = $1 ORDER BY "endpoints"."created_at" DESC[0m  [["workspace_id", "ab782532-3430-4c2d-b039-c9f4efc60f37"]]
+Completed 200 OK in 11ms (Views: 0.3ms | ActiveRecord: 1.8ms (4 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mWorkspace Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "workspaces" WHERE LOWER("workspaces"."slug") = LOWER($1) LIMIT $2[0m  [["slug", "ep-ws"], ["LIMIT", 1]]
+  [1m[36mWorkspace Create (0.7ms)[0m  [1m[32mINSERT INTO "workspaces" ("name", "slug", "plan_tier", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["name", "EP WS"], ["slug", "ep-ws"], ["plan_tier", "free"], ["created_at", "2026-12-15 07:04:42.232217"], ["updated_at", "2026-12-15 07:04:42.232217"]]
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE LOWER("users"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.6ms)[0m  [1m[32mINSERT INTO "users" ("email", "name", "password_digest", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["email", "[FILTERED]"], ["name", "Owner"], ["password_digest", "[FILTERED]"], ["created_at", "2026-12-15 07:04:42.240104"], ["updated_at", "2026-12-15 07:04:42.240104"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mMembership Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "memberships" WHERE "memberships"."user_id" = $1 AND "memberships"."workspace_id" = $2 LIMIT $3[0m  [["user_id", "c67d2929-22f2-488b-b57b-196904f2d8d7"], ["workspace_id", "856dba13-e640-48f8-8e2f-4a779b66dff4"], ["LIMIT", 1]]
+  [1m[36mMembership Create (0.7ms)[0m  [1m[32mINSERT INTO "memberships" ("workspace_id", "user_id", "role", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["workspace_id", "856dba13-e640-48f8-8e2f-4a779b66dff4"], ["user_id", "c67d2929-22f2-488b-b57b-196904f2d8d7"], ["role", "owner"], ["created_at", "2026-12-15 07:04:42.245049"], ["updated_at", "2026-12-15 07:04:42.245049"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.3ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE LOWER("users"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.7ms)[0m  [1m[32mINSERT INTO "users" ("email", "name", "password_digest", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["email", "[FILTERED]"], ["name", "Viewer"], ["password_digest", "[FILTERED]"], ["created_at", "2026-12-15 07:04:42.256714"], ["updated_at", "2026-12-15 07:04:42.256714"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mMembership Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "memberships" WHERE "memberships"."user_id" = $1 AND "memberships"."workspace_id" = $2 LIMIT $3[0m  [["user_id", "651f930f-4207-4577-945e-282dedf9c457"], ["workspace_id", "856dba13-e640-48f8-8e2f-4a779b66dff4"], ["LIMIT", 1]]
+  [1m[36mMembership Create (0.8ms)[0m  [1m[32mINSERT INTO "memberships" ("workspace_id", "user_id", "role", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["workspace_id", "856dba13-e640-48f8-8e2f-4a779b66dff4"], ["user_id", "651f930f-4207-4577-945e-282dedf9c457"], ["role", "viewer"], ["created_at", "2026-12-15 07:04:42.261814"], ["updated_at", "2026-12-15 07:04:42.261814"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/workspaces/856dba13-e640-48f8-8e2f-4a779b66dff4/endpoints" for 127.0.0.1 at 2026-12-15 12:34:42 +0530
+Processing by Api::V1::EndpointsController#create as HTML
+  Parameters: {"name" => "Stripe", "target_url" => "https://example.com/hook", "workspace_id" => "856dba13-e640-48f8-8e2f-4a779b66dff4"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", "651f930f-4207-4577-945e-282dedf9c457"], ["LIMIT", 1]]
+  [1m[36mWorkspace Load (0.4ms)[0m  [1m[34mSELECT "workspaces".* FROM "workspaces" WHERE "workspaces"."id" = $1 LIMIT $2[0m  [["id", "856dba13-e640-48f8-8e2f-4a779b66dff4"], ["LIMIT", 1]]
+  [1m[36mMembership Load (0.5ms)[0m  [1m[34mSELECT "memberships".* FROM "memberships" WHERE "memberships"."workspace_id" = $1 AND "memberships"."user_id" = $2 LIMIT $3[0m  [["workspace_id", "856dba13-e640-48f8-8e2f-4a779b66dff4"], ["user_id", "651f930f-4207-4577-945e-282dedf9c457"], ["LIMIT", 1]]
+Filter chain halted as #<Proc:0x000002a6e96ecd18 C:/Users/Zeus/Desktop/My New App/backend/app/controllers/api/v1/endpoints_controller.rb:10 (lambda)> rendered or redirected
+Completed 403 Forbidden in 5ms (Views: 0.2ms | ActiveRecord: 1.3ms (3 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (2.5ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (6.9ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mWorkspace Exists? (8.0ms)[0m  [1m[34mSELECT 1 AS one FROM "workspaces" WHERE LOWER("workspaces"."slug") = LOWER($1) LIMIT $2[0m  [["slug", "ev-ws"], ["LIMIT", 1]]
+  [1m[36mWorkspace Create (0.9ms)[0m  [1m[32mINSERT INTO "workspaces" ("name", "slug", "plan_tier", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["name", "EV WS"], ["slug", "ev-ws"], ["plan_tier", "free"], ["created_at", "2026-12-15 07:04:42.299887"], ["updated_at", "2026-12-15 07:04:42.299887"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEndpoint Exists? (1.4ms)[0m  [1m[34mSELECT 1 AS one FROM "endpoints" WHERE "endpoints"."ingest_token" = $1 LIMIT $2[0m  [["ingest_token", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEndpoint Create (0.9ms)[0m  [1m[32mINSERT INTO "endpoints" ("workspace_id", "name", "ingest_token", "target_url", "signing_secret", "source_type", "is_active", "max_retries", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["workspace_id", "ff3a42fc-0465-4903-88eb-34cd5b6a57fb"], ["name", "EP"], ["ingest_token", "[FILTERED]"], ["target_url", "https://example.com/hook"], ["signing_secret", "[FILTERED]"], ["source_type", "custom"], ["is_active", true], ["max_retries", 5], ["created_at", "2026-12-15 07:04:42.310785"], ["updated_at", "2026-12-15 07:04:42.310785"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mWebhookEvent Create (3.0ms)[0m  [1m[32mINSERT INTO "webhook_events" ("workspace_id", "endpoint_id", "external_event_id", "event_type", "status", "headers", "payload", "attempts_count", "received_at", "delivered_at", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING "id"[0m  [["workspace_id", "ff3a42fc-0465-4903-88eb-34cd5b6a57fb"], ["endpoint_id", "7ab6f012-b241-4ccb-9522-90e84ca8050d"], ["external_event_id", nil], ["event_type", "invoice.paid"], ["status", "dlq"], ["headers", "{}"], ["payload", "{\"id\":\"evt_1\"}"], ["attempts_count", 0], ["received_at", "2026-12-15 07:04:42.313711"], ["delivered_at", nil], ["created_at", "2026-12-15 07:04:42.314775"], ["updated_at", "2026-12-15 07:04:42.314775"]]
+  [1m[36mTRANSACTION (6.7ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE LOWER("users"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.7ms)[0m  [1m[32mINSERT INTO "users" ("email", "name", "password_digest", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["email", "[FILTERED]"], ["name", "Owner"], ["password_digest", "[FILTERED]"], ["created_at", "2026-12-15 07:04:42.332025"], ["updated_at", "2026-12-15 07:04:42.332025"]]
+  [1m[36mTRANSACTION (1.5ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (6.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mMembership Exists? (6.9ms)[0m  [1m[34mSELECT 1 AS one FROM "memberships" WHERE "memberships"."user_id" = $1 AND "memberships"."workspace_id" = $2 LIMIT $3[0m  [["user_id", "f4f35766-cc2a-4aad-87f5-40d0f8f2fcce"], ["workspace_id", "ff3a42fc-0465-4903-88eb-34cd5b6a57fb"], ["LIMIT", 1]]
+  [1m[36mMembership Create (0.7ms)[0m  [1m[32mINSERT INTO "memberships" ("workspace_id", "user_id", "role", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["workspace_id", "ff3a42fc-0465-4903-88eb-34cd5b6a57fb"], ["user_id", "f4f35766-cc2a-4aad-87f5-40d0f8f2fcce"], ["role", "owner"], ["created_at", "2026-12-15 07:04:42.344403"], ["updated_at", "2026-12-15 07:04:42.344403"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.4ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE LOWER("users"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.7ms)[0m  [1m[32mINSERT INTO "users" ("email", "name", "password_digest", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["email", "[FILTERED]"], ["name", "Viewer"], ["password_digest", "[FILTERED]"], ["created_at", "2026-12-15 07:04:42.357844"], ["updated_at", "2026-12-15 07:04:42.357844"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mMembership Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "memberships" WHERE "memberships"."user_id" = $1 AND "memberships"."workspace_id" = $2 LIMIT $3[0m  [["user_id", "43f1c1d8-7841-44b5-80df-7194b069fb85"], ["workspace_id", "ff3a42fc-0465-4903-88eb-34cd5b6a57fb"], ["LIMIT", 1]]
+  [1m[36mMembership Create (0.8ms)[0m  [1m[32mINSERT INTO "memberships" ("workspace_id", "user_id", "role", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["workspace_id", "ff3a42fc-0465-4903-88eb-34cd5b6a57fb"], ["user_id", "43f1c1d8-7841-44b5-80df-7194b069fb85"], ["role", "viewer"], ["created_at", "2026-12-15 07:04:42.362741"], ["updated_at", "2026-12-15 07:04:42.362741"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/workspaces/ff3a42fc-0465-4903-88eb-34cd5b6a57fb/events" for 127.0.0.1 at 2026-12-15 12:34:42 +0530
+Processing by Api::V1::EventsController#index as HTML
+  Parameters: {"workspace_id" => "ff3a42fc-0465-4903-88eb-34cd5b6a57fb"}
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", "43f1c1d8-7841-44b5-80df-7194b069fb85"], ["LIMIT", 1]]
+  [1m[36mWorkspace Load (0.6ms)[0m  [1m[34mSELECT "workspaces".* FROM "workspaces" WHERE "workspaces"."id" = $1 LIMIT $2[0m  [["id", "ff3a42fc-0465-4903-88eb-34cd5b6a57fb"], ["LIMIT", 1]]
+  [1m[36mMembership Load (0.5ms)[0m  [1m[34mSELECT "memberships".* FROM "memberships" WHERE "memberships"."workspace_id" = $1 AND "memberships"."user_id" = $2 LIMIT $3[0m  [["workspace_id", "ff3a42fc-0465-4903-88eb-34cd5b6a57fb"], ["user_id", "43f1c1d8-7841-44b5-80df-7194b069fb85"], ["LIMIT", 1]]
+  [1m[36mWebhookEvent Load (0.9ms)[0m  [1m[34mSELECT "webhook_events".* FROM "webhook_events" WHERE "webhook_events"."workspace_id" = $1 ORDER BY "webhook_events"."received_at" DESC LIMIT $2[0m  [["workspace_id", "ff3a42fc-0465-4903-88eb-34cd5b6a57fb"], ["LIMIT", 50]]
+Completed 200 OK in 9ms (Views: 0.2ms | ActiveRecord: 2.7ms (4 queries, 0 cached) | GC: 0.0ms)
+Started GET "/api/v1/workspaces/ff3a42fc-0465-4903-88eb-34cd5b6a57fb/events/a87dc17d-a006-4121-a745-f67ad37707ac" for 127.0.0.1 at 2026-12-15 12:34:42 +0530
+Processing by Api::V1::EventsController#show as HTML
+  Parameters: {"workspace_id" => "ff3a42fc-0465-4903-88eb-34cd5b6a57fb", "id" => "a87dc17d-a006-4121-a745-f67ad37707ac"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", "43f1c1d8-7841-44b5-80df-7194b069fb85"], ["LIMIT", 1]]
+  [1m[36mWorkspace Load (0.3ms)[0m  [1m[34mSELECT "workspaces".* FROM "workspaces" WHERE "workspaces"."id" = $1 LIMIT $2[0m  [["id", "ff3a42fc-0465-4903-88eb-34cd5b6a57fb"], ["LIMIT", 1]]
+  [1m[36mMembership Load (0.4ms)[0m  [1m[34mSELECT "memberships".* FROM "memberships" WHERE "memberships"."workspace_id" = $1 AND "memberships"."user_id" = $2 LIMIT $3[0m  [["workspace_id", "ff3a42fc-0465-4903-88eb-34cd5b6a57fb"], ["user_id", "43f1c1d8-7841-44b5-80df-7194b069fb85"], ["LIMIT", 1]]
+  [1m[36mWebhookEvent Load (0.9ms)[0m  [1m[34mSELECT "webhook_events".* FROM "webhook_events" WHERE "webhook_events"."workspace_id" = $1 AND "webhook_events"."id" = $2 LIMIT $3[0m  [["workspace_id", "ff3a42fc-0465-4903-88eb-34cd5b6a57fb"], ["id", "a87dc17d-a006-4121-a745-f67ad37707ac"], ["LIMIT", 1]]
+  [1m[36mDeliveryAttempt Load (1.9ms)[0m  [1m[34mSELECT "delivery_attempts".* FROM "delivery_attempts" WHERE "delivery_attempts"."webhook_event_id" = $1[0m  [["webhook_event_id", "a87dc17d-a006-4121-a745-f67ad37707ac"]]
+  [1m[36mDeliveryAttempt Load (0.8ms)[0m  [1m[34mSELECT "delivery_attempts".* FROM "delivery_attempts" WHERE "delivery_attempts"."webhook_event_id" = $1 ORDER BY "delivery_attempts"."attempt_number" ASC[0m  [["webhook_event_id", "a87dc17d-a006-4121-a745-f67ad37707ac"]]
+Completed 200 OK in 16ms (Views: 0.2ms | ActiveRecord: 4.6ms (6 queries, 0 cached) | GC: 0.0ms)
+Started POST "/api/v1/workspaces/ff3a42fc-0465-4903-88eb-34cd5b6a57fb/events/a87dc17d-a006-4121-a745-f67ad37707ac/replay" for 127.0.0.1 at 2026-12-15 12:34:42 +0530
+Processing by Api::V1::EventsController#replay as HTML
+  Parameters: {"workspace_id" => "ff3a42fc-0465-4903-88eb-34cd5b6a57fb", "id" => "a87dc17d-a006-4121-a745-f67ad37707ac"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", "43f1c1d8-7841-44b5-80df-7194b069fb85"], ["LIMIT", 1]]
+  [1m[36mWorkspace Load (0.3ms)[0m  [1m[34mSELECT "workspaces".* FROM "workspaces" WHERE "workspaces"."id" = $1 LIMIT $2[0m  [["id", "ff3a42fc-0465-4903-88eb-34cd5b6a57fb"], ["LIMIT", 1]]
+  [1m[36mMembership Load (0.3ms)[0m  [1m[34mSELECT "memberships".* FROM "memberships" WHERE "memberships"."workspace_id" = $1 AND "memberships"."user_id" = $2 LIMIT $3[0m  [["workspace_id", "ff3a42fc-0465-4903-88eb-34cd5b6a57fb"], ["user_id", "43f1c1d8-7841-44b5-80df-7194b069fb85"], ["LIMIT", 1]]
+Filter chain halted as #<Proc:0x000002a6e9c77580 C:/Users/Zeus/Desktop/My New App/backend/app/controllers/api/v1/events_controller.rb:10 (lambda)> rendered or redirected
+Completed 403 Forbidden in 7ms (Views: 0.2ms | ActiveRecord: 1.0ms (3 queries, 0 cached) | GC: 0.0ms)
+Started POST "/api/v1/workspaces/ff3a42fc-0465-4903-88eb-34cd5b6a57fb/events/a87dc17d-a006-4121-a745-f67ad37707ac/replay" for 127.0.0.1 at 2026-12-15 12:34:42 +0530
+Processing by Api::V1::EventsController#replay as HTML
+  Parameters: {"workspace_id" => "ff3a42fc-0465-4903-88eb-34cd5b6a57fb", "id" => "a87dc17d-a006-4121-a745-f67ad37707ac"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", "f4f35766-cc2a-4aad-87f5-40d0f8f2fcce"], ["LIMIT", 1]]
+  [1m[36mWorkspace Load (0.3ms)[0m  [1m[34mSELECT "workspaces".* FROM "workspaces" WHERE "workspaces"."id" = $1 LIMIT $2[0m  [["id", "ff3a42fc-0465-4903-88eb-34cd5b6a57fb"], ["LIMIT", 1]]
+  [1m[36mMembership Load (0.3ms)[0m  [1m[34mSELECT "memberships".* FROM "memberships" WHERE "memberships"."workspace_id" = $1 AND "memberships"."user_id" = $2 LIMIT $3[0m  [["workspace_id", "ff3a42fc-0465-4903-88eb-34cd5b6a57fb"], ["user_id", "f4f35766-cc2a-4aad-87f5-40d0f8f2fcce"], ["LIMIT", 1]]
+  [1m[36mWebhookEvent Load (0.6ms)[0m  [1m[34mSELECT "webhook_events".* FROM "webhook_events" WHERE "webhook_events"."workspace_id" = $1 AND "webhook_events"."id" = $2 LIMIT $3[0m  [["workspace_id", "ff3a42fc-0465-4903-88eb-34cd5b6a57fb"], ["id", "a87dc17d-a006-4121-a745-f67ad37707ac"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (4.9ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEndpoint Load (6.4ms)[0m  [1m[34mSELECT "endpoints".* FROM "endpoints" WHERE "endpoints"."id" = $1 LIMIT $2[0m  [["id", "7ab6f012-b241-4ccb-9522-90e84ca8050d"], ["LIMIT", 1]]
+  [1m[36mWebhookEvent Update (1.0ms)[0m  [1m[33mUPDATE "webhook_events" SET "status" = $1, "updated_at" = $2 WHERE "webhook_events"."id" = $3[0m  [["status", "queued"], ["updated_at", "2026-12-15 07:04:42.457985"], ["id", "a87dc17d-a006-4121-a745-f67ad37707ac"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+[ActiveJob] Enqueued WebhookDeliveryJob (Job ID: 8d6ee5ee-23d8-4e3e-8e58-9596a65f044e) to Test(default) with arguments: "a87dc17d-a006-4121-a745-f67ad37707ac"
+Completed 202 Accepted in 22ms (Views: 0.2ms | ActiveRecord: 13.9ms (6 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mWebhookEvent Load (0.3ms)[0m  [1m[34mSELECT "webhook_events".* FROM "webhook_events" WHERE "webhook_events"."id" = $1 LIMIT $2[0m  [["id", "a87dc17d-a006-4121-a745-f67ad37707ac"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (3.3ms)[0m  [1m[35mBEGIN[0m
+Started GET "/health" for 127.0.0.1 at 2026-12-15 12:34:42 +0530
+Processing by HealthController#show as HTML
+Completed 200 OK in 0ms (Views: 0.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (3.7ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mWorkspace Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "workspaces" WHERE LOWER("workspaces"."slug") = LOWER($1) LIMIT $2[0m  [["slug", "ingest-ws"], ["LIMIT", 1]]
+  [1m[36mWorkspace Create (0.8ms)[0m  [1m[32mINSERT INTO "workspaces" ("name", "slug", "plan_tier", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["name", "Ingest WS"], ["slug", "ingest-ws"], ["plan_tier", "free"], ["created_at", "2026-12-15 07:04:42.494482"], ["updated_at", "2026-12-15 07:04:42.494482"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEndpoint Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "endpoints" WHERE "endpoints"."ingest_token" = $1 LIMIT $2[0m  [["ingest_token", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEndpoint Create (0.8ms)[0m  [1m[32mINSERT INTO "endpoints" ("workspace_id", "name", "ingest_token", "target_url", "signing_secret", "source_type", "is_active", "max_retries", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["workspace_id", "43ea7eb1-1bed-41e4-934c-eead8ed2e880"], ["name", "Stripe"], ["ingest_token", "[FILTERED]"], ["target_url", "https://example.com/hook"], ["signing_secret", "[FILTERED]"], ["source_type", "custom"], ["is_active", true], ["max_retries", 5], ["created_at", "2026-12-15 07:04:42.499525"], ["updated_at", "2026-12-15 07:04:42.499525"]]
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/v1/ingest/ep_de1a1077feda57313667409e577fc774" for 127.0.0.1 at 2026-12-15 12:34:42 +0530
+Processing by V1::IngestController#create as HTML
+  Parameters: {"id" => "evt_123", "type" => "invoice.paid", "amount" => 2900, "ingest_token" => "[FILTERED]", "ingest" => {"id" => "evt_123", "type" => "invoice.paid", "amount" => 2900}}
+  [1m[36mEndpoint Load (1.1ms)[0m  [1m[34mSELECT "endpoints".* FROM "endpoints" WHERE "endpoints"."is_active" = $1 AND "endpoints"."ingest_token" = $2 LIMIT $3[0m  [["is_active", true], ["ingest_token", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mWebhookEvent Load (1.0ms)[0m  [1m[34mSELECT "webhook_events".* FROM "webhook_events" WHERE "webhook_events"."endpoint_id" = $1 AND "webhook_events"."external_event_id" = $2 LIMIT $3[0m  [["endpoint_id", "c1c9d9a2-9ef7-4583-b494-8dfe38363940"], ["external_event_id", "evt_123"], ["LIMIT", 1]]
+  [1m[36mWorkspace Load (0.4ms)[0m  [1m[34mSELECT "workspaces".* FROM "workspaces" WHERE "workspaces"."id" = $1 LIMIT $2[0m  [["id", "43ea7eb1-1bed-41e4-934c-eead8ed2e880"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mWebhookEvent Create (1.3ms)[0m  [1m[32mINSERT INTO "webhook_events" ("workspace_id", "endpoint_id", "external_event_id", "event_type", "status", "headers", "payload", "attempts_count", "received_at", "delivered_at", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING "id"[0m  [["workspace_id", "43ea7eb1-1bed-41e4-934c-eead8ed2e880"], ["endpoint_id", "c1c9d9a2-9ef7-4583-b494-8dfe38363940"], ["external_event_id", "evt_123"], ["event_type", "invoice.paid"], ["status", "queued"], ["headers", "{\"host\":\"www.example.com\",\"accept\":\"text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5\",\"x_relayops_signature\":\"sha256=f2f1f5bf7baa8019dfb0e56af472d238beded456c317e0ae3322f00d7f6d04f8\",\"cookie\":\"\"}"], ["payload", "{\"id\":\"evt_123\",\"type\":\"invoice.paid\",\"amount\":2900}"], ["attempts_count", 0], ["received_at", "2026-12-15 07:04:42.522767"], ["delivered_at", nil], ["created_at", "2026-12-15 07:04:42.523660"], ["updated_at", "2026-12-15 07:04:42.523660"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+[ActiveJob] Enqueued WebhookDeliveryJob (Job ID: 3f689554-191a-454f-91ef-c1f8177cd89e) to Test(default) with arguments: "6fc07567-b471-4e8c-bf02-6587e3a8a962"
+Completed 202 Accepted in 14ms (Views: 0.2ms | ActiveRecord: 4.4ms (4 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mWebhookEvent Count (0.7ms)[0m  [1m[34mSELECT COUNT(*) FROM "webhook_events"[0m
+Started POST "/v1/ingest/ep_de1a1077feda57313667409e577fc774" for 127.0.0.1 at 2026-12-15 12:34:42 +0530
+Processing by V1::IngestController#create as HTML
+  Parameters: {"id" => "evt_123", "type" => "invoice.paid", "amount" => 2900, "ingest_token" => "[FILTERED]", "ingest" => {"id" => "evt_123", "type" => "invoice.paid", "amount" => 2900}}
+  [1m[36mEndpoint Load (0.5ms)[0m  [1m[34mSELECT "endpoints".* FROM "endpoints" WHERE "endpoints"."is_active" = $1 AND "endpoints"."ingest_token" = $2 LIMIT $3[0m  [["is_active", true], ["ingest_token", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mWebhookEvent Load (0.7ms)[0m  [1m[34mSELECT "webhook_events".* FROM "webhook_events" WHERE "webhook_events"."endpoint_id" = $1 AND "webhook_events"."external_event_id" = $2 LIMIT $3[0m  [["endpoint_id", "c1c9d9a2-9ef7-4583-b494-8dfe38363940"], ["external_event_id", "evt_123"], ["LIMIT", 1]]
+Completed 200 OK in 6ms (Views: 0.2ms | ActiveRecord: 1.2ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mWebhookEvent Count (1.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "webhook_events"[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mWorkspace Exists? (1.4ms)[0m  [1m[34mSELECT 1 AS one FROM "workspaces" WHERE LOWER("workspaces"."slug") = LOWER($1) LIMIT $2[0m  [["slug", "ingest-ws"], ["LIMIT", 1]]
+  [1m[36mWorkspace Create (0.7ms)[0m  [1m[32mINSERT INTO "workspaces" ("name", "slug", "plan_tier", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["name", "Ingest WS"], ["slug", "ingest-ws"], ["plan_tier", "free"], ["created_at", "2026-12-15 07:04:42.564993"], ["updated_at", "2026-12-15 07:04:42.564993"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEndpoint Exists? (1.3ms)[0m  [1m[34mSELECT 1 AS one FROM "endpoints" WHERE "endpoints"."ingest_token" = $1 LIMIT $2[0m  [["ingest_token", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEndpoint Create (0.8ms)[0m  [1m[32mINSERT INTO "endpoints" ("workspace_id", "name", "ingest_token", "target_url", "signing_secret", "source_type", "is_active", "max_retries", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["workspace_id", "706a37bd-fe57-401d-a747-c609a4b1ce51"], ["name", "Stripe"], ["ingest_token", "[FILTERED]"], ["target_url", "https://example.com/hook"], ["signing_secret", "[FILTERED]"], ["source_type", "custom"], ["is_active", true], ["max_retries", 5], ["created_at", "2026-12-15 07:04:42.570883"], ["updated_at", "2026-12-15 07:04:42.570883"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/v1/ingest/ep_acafbfdd5c5fc278662d913c46ae33cc" for 127.0.0.1 at 2026-12-15 12:34:42 +0530
+Processing by V1::IngestController#create as HTML
+  Parameters: {"id" => "evt_123", "type" => "invoice.paid", "amount" => 2900, "ingest_token" => "[FILTERED]", "ingest" => {"id" => "evt_123", "type" => "invoice.paid", "amount" => 2900}}
+  [1m[36mEndpoint Load (5.0ms)[0m  [1m[34mSELECT "endpoints".* FROM "endpoints" WHERE "endpoints"."is_active" = $1 AND "endpoints"."ingest_token" = $2 LIMIT $3[0m  [["is_active", true], ["ingest_token", "[FILTERED]"], ["LIMIT", 1]]
+Completed 401 Unauthorized in 10ms (Views: 0.3ms | ActiveRecord: 2.9ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEndpoint Update (1.0ms)[0m  [1m[33mUPDATE "endpoints" SET "is_active" = $1, "updated_at" = $2 WHERE "endpoints"."id" = $3[0m  [["is_active", false], ["updated_at", "2026-12-15 07:04:42.599520"], ["id", "ebcfd800-5bec-486a-a107-6613cc77e1e2"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/v1/ingest/ep_acafbfdd5c5fc278662d913c46ae33cc" for 127.0.0.1 at 2026-12-15 12:34:42 +0530
+Processing by V1::IngestController#create as HTML
+  Parameters: {"id" => "evt_123", "type" => "invoice.paid", "amount" => 2900, "ingest_token" => "[FILTERED]", "ingest" => {"id" => "evt_123", "type" => "invoice.paid", "amount" => 2900}}
+  [1m[36mEndpoint Load (0.5ms)[0m  [1m[34mSELECT "endpoints".* FROM "endpoints" WHERE "endpoints"."is_active" = $1 AND "endpoints"."ingest_token" = $2 LIMIT $3[0m  [["is_active", true], ["ingest_token", "[FILTERED]"], ["LIMIT", 1]]
+Completed 404 Not Found in 2ms (Views: 0.2ms | ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m

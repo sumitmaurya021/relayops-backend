@@ -5,7 +5,8 @@ class SchemaDriftDetector
     return [] unless payload.is_a?(Hash)
 
     payload.each_with_object([]) do |(k, v), keys|
-      path = prefix.empty? ? k.to_s : "#{prefix}.#{k}"
+      escaped = k.to_s.gsub("\\", "\\\\\\\\").gsub(".", "\\.")
+      path = prefix.empty? ? escaped : "#{prefix}.#{escaped}"
       keys << path
       keys.concat(extract_keys(v, path)) if v.is_a?(Hash)
     end.sort
