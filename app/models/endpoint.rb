@@ -31,6 +31,11 @@ class Endpoint < ApplicationRecord
     uri = URI.parse(target_url)
     unless uri.is_a?(URI::HTTP) && uri.host.present?
       errors.add(:target_url, "must be a valid HTTP or HTTPS URL")
+      return
+    end
+
+    if Rails.env.production? && %w[localhost 127.0.0.1 0.0.0.0 169.254.169.254].include?(uri.host.downcase)
+      errors.add(:target_url, "cannot point to internal or metadata hosts")
     end
   rescue URI::InvalidURIError
     errors.add(:target_url, "is not a valid URL")
