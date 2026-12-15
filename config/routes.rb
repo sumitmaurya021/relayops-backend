@@ -15,6 +15,11 @@ Rails.application.routes.draw do
       resources :workspaces, only: [] do
         resources :api_keys, only: %i[index create destroy]
         resources :endpoints, only: %i[index show create update destroy]
+        resources :events, only: %i[index show] do
+          member do
+            post :replay
+          end
+        end
       end
     end
   end

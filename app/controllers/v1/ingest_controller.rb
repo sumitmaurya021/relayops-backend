@@ -34,11 +34,13 @@ module V1
         endpoint: endpoint,
         external_event_id: external_id,
         event_type: request.headers["X-RelayOps-Event-Type"] || parsed_payload["type"] || "unknown",
-        status: "pending",
+        status: "queued",
         headers: sanitized_headers,
         payload: parsed_payload,
         received_at: Time.current
       )
+
+      WebhookDeliveryJob.perform_later(event.id)
 
       render json: { event_id: event.id, status: event.status }, status: :accepted
     end
