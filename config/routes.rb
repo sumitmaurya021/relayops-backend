@@ -6,6 +6,18 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
   get "/health", to: "health#show"
 
+  namespace :api do
+    namespace :v1 do
+      post "auth/register", to: "auth#register"
+      post "auth/login", to: "auth#login"
+      get "auth/me", to: "auth#me"
+
+      resources :workspaces, only: [] do
+        resources :api_keys, only: %i[index create destroy]
+      end
+    end
+  end
+
   # Defines the root path route ("/")
   # root "posts#index"
 end
