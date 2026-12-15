@@ -2,6 +2,8 @@
 
 require "net/http"
 require "openssl"
+require "resolv"
+require "ipaddr"
 
 class WebhookDispatcher
   TIMEOUT_SECONDS = 10
@@ -23,7 +25,9 @@ class WebhookDispatcher
     signature = "sha256=#{OpenSSL::HMAC.hexdigest('SHA256', @endpoint.signing_secret, payload_json)}"
 
     uri = URI.parse(@endpoint.target_url)
+    resolved_ip = resolve_safe_ip!(uri.host)
     http = Net::HTTP.new(uri.host, uri.port)
+    http.ipaddr = resolved_ip
     http.use_ssl = (uri.scheme == "https")
     http.open_timeout = TIMEOUT_SECONDS
     http.read_timeout = TIMEOUT_SECONDS
@@ -54,5 +58,19 @@ class WebhookDispatcher
       latency_ms: latency_ms,
       error_message: "#{e.class}: #{e.message}".truncate(500)
     )
+  end
+
+  private
+
+  def resolve_safe_ip!(host)
+    ip_str = Resolv.getaddress(host)
+    return ip_str unless Rails.env.production?
+
+    ip = IPAddr.new(ip_str)
+    if ip.loopback? || ip.private? || ip.link_local? || ip_str == "0.0.0.0" || ip_str == "::"
+      raise SecurityError, "Blocked SSRF target IP: #{ip_str}"
+    end
+
+    ip_str
   end
 end

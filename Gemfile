@@ -57,3 +57,5 @@ gem "dotenv-rails", "~> 3.2", groups: [:development, :test]
 
 gem "jwt", "~> 3.4"
 gem "bcrypt", "~> 3.1"
+
+gem "rack-attack", "~> 6.8"
