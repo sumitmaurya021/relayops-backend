@@ -8,6 +8,7 @@ class Workspace < ApplicationRecord
   has_many :endpoints, dependent: :destroy
   has_many :webhook_events, dependent: :destroy
   has_many :api_keys, dependent: :destroy
+  has_many :alert_channels, dependent: :destroy
 
   validates :name, presence: true, length: { maximum: 100 }
   validates :slug, presence: true, uniqueness: { case_sensitive: false },

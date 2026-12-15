@@ -10,10 +10,21 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_000008) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_000009) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
+
+  create_table "alert_channels", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "workspace_id", null: false
+    t.string "channel_type", null: false
+    t.string "target", null: false
+    t.boolean "is_active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["workspace_id", "is_active"], name: "index_alert_channels_on_workspace_id_and_is_active"
+    t.index ["workspace_id"], name: "index_alert_channels_on_workspace_id"
+  end
 
   create_table "api_keys", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.uuid "workspace_id", null: false
@@ -108,6 +119,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_000008) do
     t.index ["slug"], name: "index_workspaces_on_slug", unique: true
   end
 
+  add_foreign_key "alert_channels", "workspaces"
   add_foreign_key "api_keys", "workspaces"
   add_foreign_key "delivery_attempts", "webhook_events"
   add_foreign_key "endpoints", "workspaces"
