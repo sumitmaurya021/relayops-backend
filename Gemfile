@@ -55,7 +55,7 @@ gem "rack-cors", "~> 3.0"
 gem "rspec-rails", "~> 8.1", groups: [:development, :test]
 gem "dotenv-rails", "~> 3.2", groups: [:development, :test]
 
-gem "jwt", "~> 3.4"
+gem "jwt", "~> 3.5"
 gem "bcrypt", "~> 3.1"
 
 gem "rack-attack", "~> 6.8"
